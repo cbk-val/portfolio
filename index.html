@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Your Name] · UX &amp; Product Designer for Games</title>
+  <meta name="description" content="Portfolio of [Your Name], a UX and Product Designer working in the games industry.">
+  <!-- Fonts: Rowdies (headlines) + Nunito (body). If they fail to load, the fallbacks in styles.css take over. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Rowdies:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="site-header">
+    <!-- LOGO: save your logo as images/logo.png (replace the file any time). The alt text shows if the image is missing. -->
+    <a class="logo" href="#top"><img src="images/logo.png" alt="[Your Name]"></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    <nav id="mainNav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Resume</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>I design game interfaces people actually want to play.</h1>
+        <p>Hi, I'm [Your Name], a UX &amp; Product Designer who turns player research into menus, onboarding and economies that feel good and perform well.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects">See my case studies</a>
+          <a class="btn btn-ghost" href="#contact">Say hello</a>
+        </div>
+      </div>
+      <!-- Drawn face icon. Its colors come from styles.css (--skin, --ink, --brand), so change them there. -->
+      <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="bg" cx="100" cy="100" r="96"/>
+        <circle class="face" cx="100" cy="110" r="62"/>
+        <path class="ink" d="M40 100 C34 20 166 20 160 100 C145 78 122 70 100 70 C78 70 55 78 40 100Z"/>
+        <circle class="ink" cx="78" cy="114" r="6"/>
+        <circle class="ink" cx="122" cy="114" r="6"/>
+        <circle class="cheek" cx="64" cy="134" r="10"/>
+        <circle class="cheek" cx="136" cy="134" r="10"/>
+        <path class="smile" d="M82 138 Q100 156 118 138"/>
+      </svg>
+    </section>
+
+    <!-- ===== PROJECTS (cards are generated from the PROJECTS array in script.js) ===== -->
+    <div class="band"><!-- full-width parchment background -->
+    <section id="projects" class="section">
+      <h2>Case studies</h2>
+      <p class="lead">Pick an item from the backpack for the quick version, then dive into the full story.</p>
+      <div class="showcase">
+        <div id="projectGrid" class="grid"></div>
+        <aside id="detailPanel" class="panel" aria-live="polite"></aside>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section about">
+      <h2>About me</h2>
+      <div class="about-card">
+        <p>I'm a game UX and product designer who loves the moment a player stops fighting the interface and starts getting lost in the game. I got here through a mix of playing too much, designing a lot, and listening closely to people.</p>
+        <p>I work best in small, curious teams where design, research, and production sit at the same table. Outside work you'll find me with a mug of tea, a cozy game, and a stack of sticky notes. <!-- Edit this text to make it yours. --></p>
+      </div>
+    </section>
+
+    <!-- ===== RESUME & CONTACT ===== -->
+    <!-- ===== RESUME + CONTACT (one combined CTA section) ===== -->
+    <div class="band cta-band"><!-- full-width colored background -->
+    <section id="contact" class="section cta-block">
+      <h2>Let's make something players love.</h2>
+      <p>I'm open to game UX and product design roles. Grab my resume or say hi on LinkedIn.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="[LinkedIn URL]" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <!-- Put your file named resume.pdf in the same folder as index.html -->
+        <a class="btn btn-light btn-lg" href="./resume.pdf" download>Download Resume (PDF)</a>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <span>© <span id="year"></span> [Your Name]</span>
+    <span class="footer-links">
+      <a href="[LinkedIn URL]" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:[Your Email]">Email</a>
+    </span>
+  </footer>
+
+  <!-- ===== CASE STUDY MODAL (filled by script.js) ===== -->
+  <dialog id="modal" aria-label="Case study">
+    <div class="modal-inner">
+      <button class="modal-close" id="modalClose" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <article id="modalBody"></article>
+    </div>
+  </dialog>
+
+  <script src="script.js?v=9"></script>
+</body>
+</html>
