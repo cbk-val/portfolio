@@ -7,10 +7,18 @@
    - Images:           put files in an "images" folder and use "images/my-file.jpg".
                        Leave src: "" to show a striped placeholder box.
                        (For a section with no image, just delete that image line.)
+   - ALL IMAGE SPOTS: icon (card icon) | heroImage (header background) | cover (big image under the header)
+                       | ideation: { type: "image", ... } blocks (anywhere in section 3, as many as you like)
+                       | solution before / after (section 5 photo pair)
+                       | images: { challenge, research, testing, solution, reflections } (extra images at the
+                         end of sections 1, 2, 4, 5 and 6; each is a list: [{ src, alt, caption }, ...])
    - Item icon:        icon: "lantern" shows a built-in icon (lantern, star, bag, shield, gem),
                        or use your own image: icon: "images/items/my-item.png" (or .svg).
    - Card note:        cardNote: "One short line shown on the card" (optional; delete to hide).
    - Card title:       cardTitle: "Short name shown under the icon" (falls back to title if removed).
+   - Hero background:  heroImage: "images/my-hero.jpg" gives the case study header a photo (it is darkened
+                       so the white text stays readable). Leave "" for the plain color.
+   - Date and role:    date: "Jan – Mar 2025", role: "Lead UX Designer" (shown small in the case study header).
    - Platform chip:    platform: "Mobile" (or "PC", "Console"...). One chip per project.
                        Delete the line, or use platform: "", to show no chip.
    - Accent color:     pick a color NAME from the top of styles.css:
@@ -30,11 +38,14 @@ const PROJECTS = [
     title: "Lantern Quest: Inventory Redesign",
     cardTitle: "Lantern Quest",
     summary: "Rebuilding a cluttered cozy-RPG backpack so new players stop quitting at hour two.",
+    date: "Jan – Mar 2025",
+    role: "Lead UX Designer",
     accent: "var(--marigold)", onAccent: "var(--ink)",
     platform: "Mobile",
     icon: "lantern",
     cardNote: "Made a cluttered backpack feel calm.",
     cover: "",
+    heroImage: "",
     tldr: {
       problem: "Players hoarded items and abandoned the game when the backpack felt overwhelming.",
       solution: "A category-first inventory with smart sorting, quick-sell, and a calm 'tidy up' action.",
@@ -72,7 +83,10 @@ const PROJECTS = [
       after: { src: "", caption: "After: tabs, search, and calm spacing." },
       impact: "The redesign shipped in the next release and became the template for the game's gifting and decor screens."
     },
-    reflections: ["Players need permission to let go of items, not only tools to sort them.", "Next time I would test the economy impact earlier with the systems designers."]
+    // Extra images (optional). Put { src: "images/my-photo.jpg", alt: "What it shows", caption: "Short caption" }
+    // inside any list below. Two or more images in a list sit side by side. Leave [] for none.
+    images: { challenge: [{ src: "", alt: "Example", caption: "Example: an extra image in the Challenge section." }], research: [], testing: [], solution: [], reflections: [] },
+    reflections: ["Players need permission to let go of items, not only tools to sort them.", "Next time I would test the economy impact earlier with the systems designers.", "Add another takeaway here."]
   },
 
   {
@@ -81,11 +95,14 @@ const PROJECTS = [
     title: "Starfall Tactics: First-Time Onboarding",
     cardTitle: "Starfall Tactics",
     summary: "Teaching a deep turn-based strategy game in minutes without a wall of tutorial text.",
+    date: "Jan – Mar 2025",
+    role: "Lead UX Designer",
     accent: "var(--marigold)", onAccent: "var(--ink)",
     platform: "PC",
     icon: "star",
     cardNote: "Taught a deep strategy game in minutes.",
     cover: "",
+    heroImage: "",
     tldr: {
       problem: "Over half of new players quit before finishing the first battle.",
       solution: "A guided first battle with contextual hints that fade as players learn.",
@@ -118,7 +135,10 @@ const PROJECTS = [
       after: { src: "", caption: "After: in-world highlights." },
       impact: "Refund requests in the first two hours dropped, and positive reviews began mentioning the tutorial."
     },
-    reflections: ["Less instruction, more safe practice.", "I would add controller-specific hint testing earlier."]
+    // Extra images (optional). Put { src: "images/my-photo.jpg", alt: "What it shows", caption: "Short caption" }
+    // inside any list below. Two or more images in a list sit side by side. Leave [] for none.
+    images: { challenge: [], research: [], testing: [], solution: [], reflections: [] },
+    reflections: ["Less instruction, more safe practice.", "I would add controller-specific hint testing earlier.", "Add another takeaway here."]
   },
 
   {
@@ -127,11 +147,14 @@ const PROJECTS = [
     title: "Pocket Pals: Shop & Offers",
     cardTitle: "Pocket Pals",
     summary: "A friendlier in-game store that respects players and still grows revenue.",
+    date: "Jan – Mar 2025",
+    role: "Lead UX Designer",
     accent: "var(--marigold)", onAccent: "var(--ink)",
     platform: "Mobile",
     icon: "bag",
     cardNote: "A friendlier shop that earns trust.",
     cover: "",
+    heroImage: "",
     tldr: {
       problem: "The store felt pushy, and players ignored limited-time offers.",
       solution: "A clear 'Today for you' shelf with transparent pricing and no dark patterns.",
@@ -164,7 +187,10 @@ const PROJECTS = [
       after: { src: "", caption: "After: one clear shelf." },
       impact: "The new store became the default for all players and the model for two sister titles."
     },
-    reflections: ["Trust is a business metric.", "I'd involve legal and community teams even earlier."]
+    // Extra images (optional). Put { src: "images/my-photo.jpg", alt: "What it shows", caption: "Short caption" }
+    // inside any list below. Two or more images in a list sit side by side. Leave [] for none.
+    images: { challenge: [], research: [], testing: [], solution: [], reflections: [] },
+    reflections: ["Trust is a business metric.", "I'd involve legal and community teams even earlier.", "Add another takeaway here."]
   },
 
   {
@@ -173,11 +199,14 @@ const PROJECTS = [
     title: "Dungeon Dash: HUD Clarity",
     cardTitle: "Dungeon Dash",
     summary: "Making a fast co-op action HUD readable at a glance for every player.",
+    date: "Jan – Mar 2025",
+    role: "Lead UX Designer",
     accent: "var(--marigold)", onAccent: "var(--ink)",
     platform: "Console",
     icon: "shield",
     cardNote: "Alerts every player can read mid-fight.",
     cover: "",
+    heroImage: "",
     tldr: {
       problem: "Players missed critical alerts in the heat of battle.",
       solution: "A layered HUD with color-safe alerts and a customizable layout.",
@@ -210,7 +239,10 @@ const PROJECTS = [
       after: { src: "", caption: "After: layered, central, customizable." },
       impact: "The HUD settings pattern was adopted across the studio's next project."
     },
-    reflections: ["Accessibility work improves the game for everyone.", "I'd prototype with real controllers sooner."]
+    // Extra images (optional). Put { src: "images/my-photo.jpg", alt: "What it shows", caption: "Short caption" }
+    // inside any list below. Two or more images in a list sit side by side. Leave [] for none.
+    images: { challenge: [], research: [], testing: [], solution: [], reflections: [] },
+    reflections: ["Accessibility work improves the game for everyone.", "I'd prototype with real controllers sooner.", "Add another takeaway here."]
   }
 ];
 
@@ -273,7 +305,7 @@ function panelHtml(p) {
       <div class="callout"><h4>Solution</h4><p>${rich(t.solution || "Add what you designed here.")}</p></div>
       <div class="callout strong"><h4>Impact</h4><p>${rich(t.impact || "Add the outcome here.")}</p></div>
     </div>
-    <button class="btn btn-primary btn-lg" data-open="${esc(p.id)}">Read full case study</button>
+    <button class="btn btn-primary" data-open="${esc(p.id)}">Read full case study</button>
   </div>`;
 }
 
@@ -294,73 +326,88 @@ function section(n, title, inner) {
   return `<section class="cs-section"><h3><span class="num">${n}</span>${title}</h3>${inner}</section>`;
 }
 
+const BULB = `<svg class="icon bulb" viewBox="0 0 64 64" aria-hidden="true"><path class="a" d="M32 7c-11 0-18 8-18 17 0 6 3 10 7 14 2 2 3 4 3 8h16c0-4 1-6 3-8 4-4 7-8 7-14 0-9-7-17-18-17z"/><path d="M25 50h14M27 57h10M26 25l6 6 6-6M32 31v10"/></svg>`;
+const insightCard = i => `<div class="insight">${BULB}${i.title ? `<h4>${esc(i.title)}</h4>` : ""}<p>${rich(i.text)}</p></div>`;
+
+function renderHero(p) {
+  const meta = p.date || p.role || p.platform
+    ? `<dl class="cs-meta">${p.date ? `<div><dt>Date</dt><dd>${esc(p.date)}</dd></div>` : ""}${p.role ? `<div><dt>Role</dt><dd>${esc(p.role)}</dd></div>` : ""}${p.platform ? `<div><dt>Platform</dt><dd><span class="pill">${esc(p.platform)}</span></dd></div>` : ""}</dl>` : "";
+  return `<div class="cs-hero-inner"><button class="btn btn-ghost back" id="backBtn">← Back to projects</button>
+    <h2>${esc(p.title)}</h2>${para(p.summary)}${meta}</div>`;
+}
+
 function renderCaseStudy(p) {
+  // Extra images for a section: see "images" in each project (listed in the guide at the top of this file)
+  const imgs = key => {
+    const a = (p.images && p.images[key]) || [];
+    const figs = a.map(x => figure(x.src, x.alt, x.caption)).join("");
+    return a.length > 1 ? `<div class="fig-row">${figs}</div>` : figs;
+  };
   const t = p.tldr || {}, c = p.challenge || {}, r = p.research || {}, ts = p.testing || {}, s = p.solution || {};
 
   const ideation = (p.ideation || []).map(b =>
     b.type === "list" ? list(b.items) : b.type === "image" ? figure(b.src, b.alt, b.caption) : para(b.text)).join("");
 
-  const insights = (r.insights || []).slice(0, 3).map(i =>
-    `<div class="insight"><h4>${esc(i.title)}</h4><p>${rich(i.text)}</p></div>`).join("");
+  const insights = (r.insights || []).slice(0, 3).map(insightCard).join("");
+  const learnings = (p.reflections || []).map(x => insightCard(typeof x === "string" ? { text: x } : x)).join("");
 
   const ba = s.before || s.after
     ? `<h4>Before &amp; after</h4><div class="ba">${figure(s.before?.src, "Before", s.before?.caption)}${figure(s.after?.src, "After", s.after?.caption)}</div>` : "";
 
   return `
-  <div class="cs" style="--accent:${esc(p.accent)};--on-accent:${esc(p.onAccent || "var(--white)")}">
-    <header class="cs-hero">${tagPills(p.platform)}<h2 style="margin-top:1rem">${esc(p.title)}</h2>${para(p.summary)}</header>
     ${p.cover ? `<div class="cs-section">${figure(p.cover, p.title)}</div>` : ""}
 
     ${section(1, "Challenge &amp; Impact", `<h4>Background &amp; business context</h4>${para(c.background)}
-      <h4>Target audience</h4>${para(c.audience)}<h4>Key constraints</h4>${list(c.constraints)}`)}
+      <h4>Target audience</h4>${para(c.audience)}<h4>Key constraints</h4>${list(c.constraints)}${imgs("challenge")}`)}
 
-    ${section(2, "User Research", `<h4>Methods</h4>${list(r.methods)}<h4>3 insights</h4><div class="insights">${insights}</div>`)}
+    ${section(2, "User Research", `<h4>Methods</h4>${list(r.methods)}<h4>3 insights</h4><div class="insights">${insights}</div>${imgs("research")}`)}
 
     ${section(3, "Ideation &amp; Strategy", ideation)}
 
-    ${section(4, "Iteration &amp; Usability Testing", `<h4>Test setup</h4>${para(ts.setup)}<h4>Critical feedback &amp; pivot points</h4>${list(ts.feedback)}`)}
+    ${section(4, "Iteration &amp; Usability Testing", `<h4>Test setup</h4>${para(ts.setup)}<h4>Critical feedback &amp; pivot points</h4>${list(ts.feedback)}${imgs("testing")}`)}
 
-    ${section(5, "Final Solution &amp; Business Impact", `<h4>Solution highlights</h4>${list(s.highlights)}${ba}<h4>Business impact</h4>${para(s.impact)}`)}
+    ${section(5, "Final Solution &amp; Business Impact", `<h4>Solution highlights</h4>${list(s.highlights)}${ba}<h4>Business impact</h4>${para(s.impact)}${imgs("solution")}`)}
 
-    ${section(6, "Reflections", `<h4>Learnings</h4>${list(p.reflections)}`)}
-  </div>`;
+    ${section(6, "Reflections", `<h4>Learnings</h4><div class="insights">${learnings}</div>${imgs("reflections")}`)}
+  `;
 }
 
-// ----- Modal + URL hash (#project-id) -----
-const dlg = $("#modal");
+// ----- Case study page view + URL hash (#project-id) -----
+const home = $("main"), view = $("#caseView"), homeTitle = document.title;
+let savedY = 0, cameFromHome = false;
 
-// Always start a case study at the top (fixes scroll carrying over between projects)
-function resetScroll() { $(".modal-inner").scrollTop = 0; dlg.scrollTop = 0; }
-
-function openProject(p) {
-  if (dlg.open && dlg.dataset.id === p.id) return;
-  $("#modalBody").innerHTML = renderCaseStudy(p);
-  dlg.dataset.id = p.id;
-  if (!dlg.open) dlg.showModal();
-  resetScroll();
-  requestAnimationFrame(resetScroll);
-  document.body.style.overflow = "hidden";
-  if (location.hash.slice(1) !== p.id) location.hash = p.id;
+function showProject(p) {
+  if (view.hidden) savedY = window.scrollY; // remember where we were on the home page
+  const hero = $("#caseHero");
+  hero.innerHTML = renderHero(p);
+  hero.className = "cs-hero" + (p.heroImage ? " has-img" : "");
+  hero.setAttribute("style", p.heroImage ? `background-image:var(--hero-scrim),url('${esc(p.heroImage)}')` : "");
+  view.setAttribute("style", `--accent:${p.accent};--on-accent:${p.onAccent || "var(--white)"}`);
+  $("#caseBody").innerHTML = renderCaseStudy(p);
+  home.hidden = true; view.hidden = false;
+  document.title = `${p.title} · ${homeTitle}`;
+  window.scrollTo({ top: 0, behavior: "instant" }); // always start a case study at the top
 }
 
-function syncFromHash() {
+function showHome() {
+  const wasProject = !view.hidden;
+  view.hidden = true; home.hidden = false;
+  document.title = homeTitle;
+  if (!wasProject) return; // already on the home page: let the browser's smooth anchor scroll run
+  const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (target) target.scrollIntoView({ behavior: "instant" });
+  else if (wasProject) window.scrollTo({ top: savedY, behavior: "instant" });
+}
+
+function route() {
   const p = visibleProjects().find(x => x.id === location.hash.slice(1));
-  if (p) openProject(p);
-  else if (dlg.open) dlg.close();
+  if (p) showProject(p); else showHome();
 }
 
-dlg.addEventListener("close", () => {
-  document.body.style.overflow = "";
-  dlg.dataset.id = "";
-  resetScroll();
-  if (visibleProjects().some(x => x.id === location.hash.slice(1))) history.replaceState(null, "", location.pathname + location.search);
-});
-$("#modalClose").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); }); // click outside to close
-
+view.addEventListener("click", e => { if (e.target.closest("#backBtn")) { if (cameFromHome) history.back(); else location.hash = "projects"; } });
 $("#projectGrid").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) select(b.dataset.id); });
-$("#detailPanel").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openProject(PROJECTS.find(p => p.id === b.dataset.open)); });
-window.addEventListener("hashchange", syncFromHash);
+$("#detailPanel").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) { cameFromHome = true; location.hash = b.dataset.open; } });
+window.addEventListener("hashchange", route);
 
 // ----- Mobile burger menu -----
 const burger = $("#burger"), nav = $("#mainNav");
@@ -372,4 +419,4 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(fals
 // ----- Start up -----
 renderGrid();
 $("#year").textContent = new Date().getFullYear();
-syncFromHash();
+route();

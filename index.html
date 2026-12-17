@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Rowdies:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -79,13 +79,19 @@
       <h2>Let's make something players love.</h2>
       <p>I'm open to game UX and product design roles. Grab my resume or say hi on LinkedIn.</p>
       <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="[LinkedIn URL]" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-primary" href="[LinkedIn URL]" target="_blank" rel="noopener">Connect on LinkedIn</a>
         <!-- Put your file named resume.pdf in the same folder as index.html -->
-        <a class="btn btn-light btn-lg" href="./resume.pdf" download>Download Resume (PDF)</a>
+        <a class="btn btn-light" href="./resume.pdf" download>Download Resume (PDF)</a>
       </div>
     </section>
     </div>
   </main>
+
+  <!-- ===== CASE STUDY PAGE VIEW (filled by script.js; replaces the home content while a case study is open) ===== -->
+  <div id="caseView" class="cs" hidden>
+    <header id="caseHero" class="cs-hero"></header>
+    <div class="cs-view"><article id="caseBody"></article></div>
+  </div>
 
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
@@ -96,14 +102,6 @@
     </span>
   </footer>
 
-  <!-- ===== CASE STUDY MODAL (filled by script.js) ===== -->
-  <dialog id="modal" aria-label="Case study">
-    <div class="modal-inner">
-      <button class="modal-close" id="modalClose" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-      <article id="modalBody"></article>
-    </div>
-  </dialog>
-
-  <script src="script.js?v=9"></script>
+    <script src="script.js?v=13"></script>
 </body>
 </html>
